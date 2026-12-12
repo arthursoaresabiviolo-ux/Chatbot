@@ -12,6 +12,7 @@
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
 
+      /* Example of a component */
       function ChatInput() { 
         return (
           <> 
@@ -21,10 +22,23 @@
         );
       }
 
-      /* Example of a component */
+      function ChatMessage(props) {
+        const message = props.message;
+        return (
+          <div>
+            {message}
+            <img src="user.png" width="50" />
+          </div>
+        );
+      }
+
       const app = ( 
         <> 
-          <ChatInput></ChatInput> 
+          <ChatInput /> 
+          <ChatMessage message="hello chatbot" sender="user" />
+          <ChatMessage message="Hello! How can I help you?" sender="robot" />
+          <ChatMessage message="can you get me todays date?" sender="user" />
+          <ChatMessage message="Today is September 27" sender="robot" />
         </>
       );
 
