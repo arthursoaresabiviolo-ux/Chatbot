@@ -14,22 +14,22 @@
 
       function ChatInput() { 
         return (
-          <div>
-            <input /> {/* Same thing as <input></input> */}
+          <> 
+            <input placeholder="Send a message to Chatbot" size="30" /> {/* Same thing as <input></input> */}
             <button>Send</button>
-          </div>
+          </>
         );
       }
 
       /* Example of a component */
-      const div = ( 
-        <div>
-          {ChatInput()}
-        </div>
+      const app = ( 
+        <> 
+          <ChatInput></ChatInput> 
+        </>
       );
 
       const container = document.querySelector('.js-container');
-      ReactDOM.createRoot(container).render(div);
+      ReactDOM.createRoot(container).render(app);
     </script>
   </body>
 </html>
