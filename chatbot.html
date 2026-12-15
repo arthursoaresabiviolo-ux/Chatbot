@@ -55,7 +55,7 @@
       }
 
       function ChatMessages(){
-        const chatMessages = [{
+        const [chatMessages, setChatMessages] = React.useState([{
           message: 'hello chatbot',
           sender: 'user',
           id: 'id1'
@@ -71,16 +71,20 @@
           message: 'Today is September 27',
           sender: 'robot',
           id: 'id4'
-        }];
+        }]);
+        //const [chatMessages, setChatMessages] = array;
+        //const chatMessages = array[0];
+        //const setChatMessages = array[1];
 
         function sendMessage(){
-          chatMessages.push({
-            message: 'test',
-            sender: 'user',
-            id: crypto.randomUUID()
-          });
-
-          console.log(chatMessages);
+          setChatMessages([
+            ...chatMessages,
+            {
+              message: 'test',
+              sender: 'user',
+              id: crypto.randomUUID()
+            }
+          ]);
         }
 
         return (
