@@ -14,13 +14,26 @@
 
       /* Example of a component */
       function ChatInput() { 
+        const [inputText, setInputText] = React.useState('');
+
+        function saveInputText(event) {
+          setInputText(event.target.value);
+        }
+
+        function sendMessage(){
+          console.log(inputText);
+        }
+
         return (
           <> 
             <input 
               placeholder="Send a message to Chatbot" 
               size="30" 
+              onChange={saveInputText}
             /> {/* Same as <input></input> */}
-            <button>Send</button>
+            <button
+              onClick={sendMessage}
+            >Send</button>
           </>
         );
       }
