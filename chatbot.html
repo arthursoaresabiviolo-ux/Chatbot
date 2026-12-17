@@ -13,7 +13,7 @@
     <script type="text/babel">
 
       /* Example of a component */
-      function ChatInput() { 
+      function ChatInput({ chatMessages, setChatMessages }) { 
         const [inputText, setInputText] = React.useState('');
 
         function saveInputText(event) {
@@ -24,7 +24,7 @@
           setChatMessages([
             ...chatMessages,
             {
-              message: 'test',
+              message: inputText,
               sender: 'user',
               id: crypto.randomUUID()
             }
@@ -74,7 +74,23 @@
         );
       }
 
-      function ChatMessages(){
+      function ChatMessages({ chatMessages }){
+        return (
+          <>
+            {chatMessages.map((chatMessage) => {
+                return (
+                  <ChatMessage 
+                    message={chatMessage.message}
+                    sender={chatMessage.sender}
+                    key={chatMessage.id}
+                  />
+                );
+            })}
+          </>
+        );
+      }
+
+      function App() {
         const [chatMessages, setChatMessages] = React.useState([{
           message: 'hello chatbot',
           sender: 'user',
@@ -97,25 +113,14 @@
         //const setChatMessages = array[1];
 
         return (
-          <>
-            {chatMessages.map((chatMessage) => {
-                  return (
-                    <ChatMessage 
-                      message={chatMessage.message}
-                      sender={chatMessage.sender}
-                      key={chatMessage.id}
-                    />
-                  );
-                })}
-          </>
-        );
-      }
-
-      function App() {
-        return (
           <> 
-            <ChatInput /> 
-            <ChatMessages />
+            <ChatInput 
+              chatMessages={chatMessages}
+              setChatMessages={setChatMessages}
+            /> 
+            <ChatMessages 
+              chatMessages={chatMessages}
+            />
           </>
         );
       }
