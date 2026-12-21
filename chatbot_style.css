@@ -23,6 +23,7 @@ body {
 
 .chat-input-container {
     display: flex;
+    margin-bottom: 20px;
 }
 
 .app-container {
