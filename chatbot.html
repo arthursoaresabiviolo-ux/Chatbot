@@ -49,18 +49,19 @@
         }
 
         return (
-          <> 
+          <div className="chat-input-container"> 
             <input 
               placeholder="Send a message to Chatbot" 
               size="30" 
               onChange={saveInputText}
               value={inputText}
+              className="chat-input"
             /> {/* Same as <input></input> */}
             <button
               onClick={sendMessage}
               className="send-button"
             >Send</button>
-          </>
+          </div>
         );
       }
 
@@ -132,7 +133,7 @@
         //const setChatMessages = array[1];
 
         return (
-          <> 
+          <div className="app-container"> 
             <ChatInput 
               chatMessages={chatMessages}
               setChatMessages={setChatMessages}
@@ -140,7 +141,7 @@
             <ChatMessages 
               chatMessages={chatMessages}
             />
-          </>
+          </div>
         );
       }
 
