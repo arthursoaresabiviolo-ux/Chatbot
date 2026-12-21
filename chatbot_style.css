@@ -1,3 +1,7 @@
+body {
+    font-family: Arial;
+}
+
 .send-button {
     background-color: rgb(25, 135, 84);
     color: white;
@@ -25,4 +29,26 @@
     max-width: 600px;
     margin-left: auto;
     margin-right: auto;
+}
+
+.chat-message-user {
+    display: flex;
+    justify-content: end;
+    align-items: start;
+}
+
+.chat-message-robot {
+    display: flex;
+    align-items: start;
+}
+
+.chat-message-text {
+    background-color: rgb(238, 238, 238);
+    font-family: Arial;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-right: 10px;
+    margin-left: 10px;
+    margin-bottom: 20px;
+    max-width: 300px;
 }
